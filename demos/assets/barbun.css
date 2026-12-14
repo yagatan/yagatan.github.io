@@ -1,0 +1,462 @@
+:root {
+  --paper: #fff5da;
+  --ink: #193b99;
+  --red: #cf301e;
+  --gutter: clamp(30px, 6.6vw, 140px);
+  --dialog-radius: 18px;
+}
+body {
+  font-family: geologica, Arial, sans-serif;
+}
+.awning {
+  height: 31px;
+  background: repeating-linear-gradient(90deg, var(--red) 0 40px, transparent 40px 80px);
+  mask:
+    radial-gradient(20px 13px at 20px 18px, #000 97%, transparent 100%) 0 0/40px 100%,
+    linear-gradient(black 60%, transparent 60%);
+}
+.bistro-nav,
+.nav-tools,
+.outline,
+.welcome,
+.bistro-actions,
+.menu-button-red,
+.category-list,
+.table-date strong {
+  display: flex;
+  align-items: center;
+}
+.bistro-nav {
+  margin: 0 var(--gutter);
+  position: relative;
+  z-index: 3;
+  justify-content: space-between;
+  height: clamp(96px, 9vw, 142px);
+}
+.bistro-logo {
+  font:
+    400 clamp(48px, 4.5vw, 82px) / 1.3 pacifico,
+    cursive;
+  color: var(--red);
+  letter-spacing: -0.04em;
+  display: inline-block;
+  transform: rotate(-5deg);
+  padding-bottom: 0.17em;
+}
+.bistro-nav .bistro-logo {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%) rotate(-5deg);
+}
+.site-links {
+  font-size: clamp(15px, 1.18vw, 20px);
+  font-weight: 600;
+}
+.nav-tools {
+  gap: 2.3vw;
+}
+.outline,
+.menu-button-red,
+.mobile-book {
+  font-weight: 650;
+  line-height: 1.3;
+  text-align: center;
+  justify-content: center;
+}
+.outline {
+  border: 2px solid var(--ink);
+  padding: 12px 24px;
+  border-radius: 80px;
+  font-size: clamp(14px, 1.05vw, 20px);
+}
+.outline:hover,
+.seat-pick button[aria-pressed='true'] {
+  color: var(--paper);
+  background: var(--ink);
+}
+.welcome {
+  margin: 0 auto;
+  max-width: 2120px;
+  justify-content: space-between;
+  padding: 2.5vw calc(var(--gutter) - 1vw) 7.2vw var(--gutter);
+  min-height: clamp(565px, calc(95svh - 9vw - 31px), 1040px);
+}
+.welcome-text {
+  position: relative;
+  z-index: 1;
+  width: 54%;
+  min-width: 0;
+}
+.welcome .demo-link {
+  margin-bottom: clamp(18px, 1.6vw, 37px);
+}
+.welcome h1 {
+  font-size: min(7.95vw, 169px);
+  line-height: 0.99;
+  font-weight: 870;
+  letter-spacing: -0.058em;
+  word-spacing: 0.045em;
+  margin-left: -0.045em;
+}
+.welcome p {
+  margin: clamp(20px, 2vw, 46px) 0 clamp(26px, 2.7vw, 58px);
+  max-width: 35ch;
+  line-height: 1.48;
+  font-size: clamp(17px, 1.45vw, 28px);
+  font-weight: 430;
+  letter-spacing: -0.02em;
+}
+.mascot {
+  width: min(50%, max(40vw, 70svh));
+  margin-left: -4%;
+  transform: rotate(5deg);
+  aspect-ratio: 1;
+}
+.menu-button-red {
+  width: fit-content;
+  border-radius: 100px;
+  background: var(--red);
+  color: #fff9ea;
+  font-size: clamp(16px, 1.3vw, 24px);
+  gap: 22px;
+  padding: 1.04em 1.8em;
+  transition:
+    transform 0.15s,
+    background 0.2s;
+  text-decoration: none;
+}
+.menu-button-red .icon {
+  width: 1.05em;
+  height: 1.05em;
+  stroke-width: 2.3;
+}
+.menu-button-red:hover {
+  transform: rotate(-2deg);
+  background: #b42213;
+}
+.menu-button-red:focus-visible {
+  outline-color: var(--ink);
+}
+.mobile-book {
+  display: none;
+}
+.dinner {
+  background: var(--ink);
+  color: var(--paper);
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  align-items: center;
+  gap: 9vw;
+  padding: clamp(70px, 8vw, 158px) var(--gutter);
+}
+.dinner:before,
+.dinner:after {
+  content: '';
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 23px;
+  top: -22px;
+  background: radial-gradient(35px 22px at 50% 100%, var(--ink) 98%, transparent 100%) 0 0 / 70px 100%;
+}
+.dinner:after {
+  top: auto;
+  bottom: -22px;
+  transform: rotate(180deg);
+}
+.dinner figure {
+  transform: rotate(-5deg);
+  border: clamp(9px, 1.18vw, 26px) solid var(--paper);
+}
+.dinner img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+.menu-paper h2,
+.visit h2 {
+  font-size: clamp(44px, 4.9vw, 110px);
+  line-height: 1;
+  letter-spacing: -0.065em;
+  font-weight: 800;
+}
+.category-list {
+  margin: 34px 0 18px;
+  gap: clamp(16px, 2.3vw, 58px);
+}
+.category-list button {
+  font-size: clamp(16px, 1.35vw, 24px);
+  padding-bottom: 6px;
+  font-weight: 520;
+  border-bottom: 3px solid transparent;
+}
+.category-list button[aria-pressed='true'],
+.category-list button:hover {
+  border-color: #ffdb58;
+  color: #ffdb58;
+}
+#dishes > div {
+  display: grid;
+  grid-template-columns: auto max-content;
+  padding: 18px 0;
+  column-gap: 12px;
+  border-bottom: 1px dashed #fff5da78;
+}
+#dishes dt,
+.cost {
+  font-weight: 650;
+  letter-spacing: -0.025em;
+  font-size: clamp(18px, 1.55vw, 33px);
+}
+#dishes dd:last-child {
+  font-size: clamp(14px, 1.1vw, 22px);
+  margin-top: 3px;
+  font-weight: 350;
+  grid-column: 1/-1;
+}
+.dinner .sample {
+  margin-top: 28px;
+}
+.visit {
+  text-align: center;
+  display: grid;
+  justify-items: center;
+  gap: 28px;
+  padding: clamp(92px, 9vw, 180px) var(--gutter) clamp(74px, 7vw, 160px);
+}
+.visit > img {
+  width: clamp(120px, 12vw, 260px);
+  margin-bottom: 10px;
+}
+.visit p:not(.sample) {
+  font-size: clamp(18px, 1.6vw, 32px);
+  line-height: 1.55;
+}
+.base-footer {
+  border-color: var(--ink);
+  margin: 0 var(--gutter);
+  padding-inline: 0;
+}
+.base-footer .bistro-logo {
+  font-size: 38px;
+}
+.dialog-head h2 {
+  font-weight: 780;
+}
+.table-date {
+  width: 100%;
+}
+.table-date strong {
+  gap: 12px;
+}
+.table-date .icon {
+  width: 19px;
+  height: 19px;
+}
+#clock {
+  padding: 4px 14px;
+  background: var(--paper);
+  border: 1.5px solid var(--ink);
+  border-radius: 20px;
+  font-weight: 600;
+}
+.seat-pick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 18px;
+}
+.seat-pick p {
+  width: 100%;
+}
+.seat-pick button {
+  padding: 8px 16px;
+  border-radius: 40px;
+  border: 1px solid var(--ink);
+  font-size: 15px;
+  font-weight: 500;
+}
+.reservation {
+  text-align: center;
+  padding: 12px 0 18px;
+  border-bottom: 2px dotted var(--ink);
+}
+.reservation strong {
+  display: inline-block;
+  margin: 8px 0;
+  font-size: 30px;
+  letter-spacing: -0.04em;
+}
+.reservation img {
+  width: 100px;
+  margin: 0 auto 14px;
+}
+dialog .menu-button-red:hover {
+  transform: none;
+}
+@media (max-width: 1100px) {
+  .nav-tools {
+    gap: 16px;
+  }
+  .outline {
+    padding: 10px 16px;
+  }
+  .dinner {
+    grid-template-columns: 1fr 1.25fr;
+    gap: 6vw;
+  }
+  .category-list {
+    gap: 24px;
+  }
+}
+@media (max-width: 980px) {
+  .bistro-nav .bistro-logo {
+    position: static;
+    transform: rotate(-5deg);
+  }
+  .welcome {
+    min-height: 520px;
+    padding-bottom: 80px;
+  }
+  .menu-button {
+    margin-right: -8px;
+  }
+  .welcome p {
+    max-width: 30ch;
+  }
+  .mascot {
+    width: 47%;
+  }
+  .dinner {
+    grid-template-columns: 0.85fr 1.15fr;
+  }
+  .dinner img {
+    aspect-ratio: 0.76;
+  }
+}
+@media (max-width: 740px) {
+  :root {
+    --gutter: 5.6vw;
+  }
+  .awning {
+    height: 20px;
+    background-size: 52px 100%;
+    background-image: linear-gradient(90deg, var(--red) 50%, transparent 50%);
+    mask:
+      radial-gradient(13px 8px at 13px 12px, #000 97%, transparent 100%) 0 0/26px 100%,
+      linear-gradient(black 61%, transparent 61%);
+  }
+  .bistro-nav {
+    height: 78px;
+  }
+  .bistro-logo {
+    font-size: 39px;
+  }
+  .nav-tools {
+    gap: 9px;
+  }
+  .outline {
+    display: none;
+  }
+  .welcome {
+    flex-direction: column-reverse;
+    justify-content: center;
+    text-align: center;
+    padding: 2vw var(--gutter) 78px;
+    min-height: auto;
+  }
+  .mascot {
+    width: clamp(205px, 61vw, 345px);
+    margin: 0 0 12px;
+  }
+  .welcome-text {
+    width: 100%;
+  }
+  .welcome .demo-link {
+    margin: 0 auto 6px;
+  }
+  .welcome h1 {
+    font-size: min(15.1vw, 91px);
+    line-height: 0.97;
+  }
+  .welcome p {
+    max-width: 36ch;
+    margin: 20px auto 24px;
+    font-size: 16px;
+  }
+  .bistro-actions {
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .menu-button-red,
+  .mobile-book {
+    font-size: 15px;
+    gap: 10px;
+  }
+  .menu-button-red {
+    padding: 16px 21px;
+  }
+  .mobile-book {
+    display: block;
+    text-decoration: underline;
+    text-underline-offset: 5px;
+    padding: 10px 0;
+  }
+  .dinner {
+    grid-template-columns: 1fr;
+    gap: 48px;
+    padding: 48px var(--gutter) 65px;
+  }
+  .dinner figure {
+    max-width: 72vw;
+    justify-self: center;
+    transform: rotate(-4deg);
+  }
+  .dinner img {
+    aspect-ratio: 1.25;
+  }
+  .menu-paper h2,
+  .visit h2 {
+    font-size: clamp(37px, 9.7vw, 62px);
+  }
+  .menu-paper h2 {
+    text-align: center;
+  }
+  .category-list {
+    justify-content: center;
+    gap: 22px;
+    margin: 27px 0 10px;
+  }
+  .category-list button {
+    font-size: 15px;
+  }
+  .visit {
+    gap: 22px;
+  }
+  .seat-pick button {
+    padding: 8px 13px;
+  }
+  .summary-line {
+    gap: 6px;
+  }
+}
+@media (max-width: 380px) {
+  .bistro-logo {
+    font-size: 34px;
+  }
+  .mobile-book,
+  .menu-button-red {
+    font-size: 14px;
+  }
+  .bistro-actions {
+    gap: 12px;
+  }
+  .menu-button-red {
+    padding: 15px;
+  }
+  .category-list {
+    gap: 15px;
+  }
+}
